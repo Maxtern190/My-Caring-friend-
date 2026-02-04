@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Raya 💙</title>
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(120deg,#cbe7ff,#f3d9ff);
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+  }
+  .card{
+    background:#ffffff;
+    padding:30px 22px;
+    border-radius:20px;
+    max-width:360px;
+    width:90%;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    animation:pop .8s ease;
+  }
+  .slide{display:none;}
+  .slide.active{display:block;}
+  h1{color:#6b5cff;margin-bottom:10px;}
+  p{font-size:18px;color:#444;}
+  button{
+    margin-top:20px;
+    padding:12px 26px;
+    border:none;
+    border-radius:25px;
+    background:#6b5cff;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+  }
+  button:hover{transform:scale(1.05);}
+  @keyframes pop{
+    from{transform:scale(.8);opacity:0}
+    to{transform:scale(1);opacity:1}
+  }
+  .heart{
+    position:absolute;
+    font-size:18px;
+    animation:float 6s infinite;
+    opacity:.8;
+  }
+  @keyframes float{
+    0%{transform:translateY(0);opacity:1}
+    100%{transform:translateY(-800px);opacity:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="slide active">
+    <h1>Здравей, Рая Декова 🌸</h1>
+    <p>Това е малко нещо, направено специално за теб.</p>
+    <button onclick="next()">Напред</button>
+  </div>
+
+  <div class="slide">
+    <p>Исках да направя нещо малко,</p>
+    <p>само за да ти донеса усмивка 😊</p>
+    <button onclick="next()">Напред</button>
+  </div>
+
+  <div class="slide">
+    <p>Ти си много специален човек.</p>
+    <p>Твоята доброта и усмивка правят деня по-хубав 💖</p>
+    <button onclick="next()">Напред</button>
+  </div>
+
+  <div class="slide">
+    <p>Надявам се това малко нещо да те зарадва ✨</p>
+    <p>Пази се и винаги се усмихвай 🌷</p>
+  </div>
+</div>
+
+<script>
+let i=0;
+const slides=document.querySelectorAll('.slide');
+function next(){
+  slides[i].classList.remove('active');
+  i++;
+  slides[i].classList.add('active');
+}
+// floating hearts
+for(let j=0;j<18;j++){
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML='💙';
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*16)+'px';
+  h.style.animationDuration=(4+Math.random()*4)+'s';
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
